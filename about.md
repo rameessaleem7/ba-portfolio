@@ -68,24 +68,12 @@ scale, and scope are given in full, and they are what the work is evidenced by.
 
 - McKinsey Forward Programme — McKinsey &amp; Company, 2026
 
-## Certifications in progress
-
-- Power BI Data Analyst Associate (PL-300), Microsoft — in progress, target 2026
-- Azure Fundamentals (AZ-900), Microsoft — in progress, target 2026
-- Azure AI Fundamentals (AI-901), Microsoft — in progress, target 2026
-- Entry Certificate in Business Analysis (ECBA), IIBA — in progress, target 2026
-
-Being worked through on a self-funded 16-week parallel programme, currently underway,
-each mapped to work already in delivery: PL-300 and AZ-900 to the reporting stack,
-AI-901 to AI-assisted analysis, ECBA to formalising the elicitation and documentation
-practice.
-
 ## Professional development
 
 Requirements Elicitation for Business Analysis: Stakeholder Conversations &middot;
 Managing Data with Microsoft 365 &middot; AI Fluency Framework &amp; Foundations &middot;
 Gen AI Essentials
 
-→ [Skills matrix]({{ '/skills/skills-matrix.html' | relative_url }}) &middot; [Roadmap 2026–2029]({{ '/roadmap.html' | relative_url }})
+→ [Skills matrix]({{ '/skills/skills-matrix.html' | relative_url }})
 
 <sub>Last updated: {{ page.last_updated }}</sub>
