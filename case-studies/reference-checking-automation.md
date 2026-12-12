@@ -39,7 +39,11 @@ Five n8n workflows cover the chain end to end — each one reads or writes the s
 ![Workflow 1 — application intake: reads a new application, builds the cross-check prompt, calls the Claude API, builds referee rows, writes to the Reference Tracker and Event Log, and routes to a recruiter alert if the cross-check flags something for review.](../assets/img/workflow-1-application-crosscheck.png)
 *Workflow 1 — intake and cross-check. The branch after "Needs recruiter review?" is what catches a date gap or employer mismatch before a request ever goes out.*
 
-Workflows 2 (send on interview-passed) and 3 (capture reply) are built and tested but awaiting a cleaner canvas capture — some node labels currently overlap on screen, which doesn't reflect the workflow logic itself. They'll be added here once retaken.
+![Workflow 2 — sends the reference request once a candidate is marked interview-passed, handles send failures and bounces, and closes rows that don't progress to interview.](../assets/img/workflow-2-send-on-interview-passed.png)
+*Workflow 2 — the request only fires on "interview passed", a rule-based gate, not an AI judgement call.*
+
+![Workflow 3 — captures an incoming reply, matches it to its Tracker row by reference ID (matched, duplicate, or unmatched), and routes concerning answers straight to a recruiter alert.](../assets/img/workflow-3-capture-reply.png)
+*Workflow 3 — "Any concern flagged?" is the gate that pulls a safeguarding answer or a low rating out of the routine pile.*
 
 ![Workflow 4 — a daily scheduled run that classifies every open row by elapsed days and routes it to a follow-up, the day-14 flag, the day-42 escalation, or a resume path.](../assets/img/workflow-4-followup-flag-escalate.png)
 *Workflow 4 — this is the day-14/day-42 business rule as it actually runs: "Route by action" is a four-way split, not a single if/else.*
