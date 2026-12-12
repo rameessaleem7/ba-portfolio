@@ -32,6 +32,25 @@ Reference requests were sent and chased by hand, with no shared view of where ea
 ![Reference-checking dashboard — decision-first view: what needs action now, status counts, and the candidate register. All names and data are fictional.](../assets/img/reference-checks-dashboard-overview.jpg)
 *Dashboard, top of page. All candidate and referee names are fictional.*
 
+## How It's Built
+
+Five n8n workflows cover the chain end to end — each one reads or writes the same two sheets (Reference Tracker, Event Log), so every row has a single source of truth regardless of which workflow last touched it.
+
+![Workflow 1 — application intake: reads a new application, builds the cross-check prompt, calls the Claude API, builds referee rows, writes to the Reference Tracker and Event Log, and routes to a recruiter alert if the cross-check flags something for review.](../assets/img/workflow-1-application-crosscheck.png)
+*Workflow 1 — intake and cross-check. The branch after "Needs recruiter review?" is what catches a date gap or employer mismatch before a request ever goes out.*
+
+![Workflow 2 — sends the reference request once a candidate is marked interview-passed, handles send failures and bounces, and closes rows that don't progress to interview.](../assets/img/workflow-2-send-on-interview-passed.png)
+*Workflow 2 — the request only fires on "interview passed", a rule-based gate, not an AI judgement call.*
+
+![Workflow 3 — captures an incoming reply, matches it to its Tracker row by reference ID (matched, duplicate, or unmatched), and routes concerning answers straight to a recruiter alert.](../assets/img/workflow-3-capture-reply.png)
+*Workflow 3 — "Any concern flagged?" is the gate that pulls a safeguarding answer or a low rating out of the routine pile.*
+
+![Workflow 4 — a daily scheduled run that classifies every open row by elapsed days and routes it to a follow-up, the day-14 flag, the day-42 escalation, or a resume path.](../assets/img/workflow-4-followup-flag-escalate.png)
+*Workflow 4 — this is the day-14/day-42 business rule as it actually runs: "Route by action" is a four-way split, not a single if/else.*
+
+![Workflow 5 — a daily summary email to the recruiter, built from the current state of the Reference Tracker.](../assets/img/workflow-5-daily-summary.png)
+*Workflow 5 — the one proactive push a recruiter gets, so the dashboard isn't the only place the status is visible.*
+
 ## Result
 
 The prototype runs the full loop end to end on fictional test data: an application comes in, its referee details are cross-checked for inconsistencies before anything is sent, a request goes out, a scheduled chase fires if there's no reply, and a reply is captured and classified without anyone re-reading an inbox.
