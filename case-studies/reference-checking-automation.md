@@ -1,11 +1,11 @@
 ---
 title: "Case Study: Reference-Checking Automation"
-description: Designing and prototyping an automated reference-request workflow for a care-sector recruitment process — as-is process, workflow design, dashboard, and what a prototype can and can't show.
+description: Designing and prototyping an automated reference-request workflow for safeguarding-regulated recruitment — as-is process, workflow design, dashboard, and what a prototype can and can't show.
 ---
 
 # Case Study: Reference-Checking Automation
 
-**Context:** a UK domiciliary/residential care provider's recruitment process. Reference checks are a regulatory gate — a candidate can't be confirmed into a care role until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. Client identity, candidate names and referee organisations are fictional throughout; this is a prototype built to demonstrate the design, not a record of a live deployment.
+**Context:** recruitment for any role that carries a safeguarding requirement — care, education, healthcare, and similar regulated sectors all share the same shape of problem. Reference checks are a regulatory gate in these roles — a candidate can't be confirmed until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. The prototype here is built against a care-sector employer as one concrete example, but the business rules (chase cadence, escalation, concern detection) aren't care-specific — the same design applies to any safeguarding-regulated hiring process with a swap of the sector profile. Client identity, candidate names and referee organisations are fictional throughout; this is a prototype built to demonstrate the design, not a record of a live deployment.
 
 **My role:** Business Analyst — process mapping, business rule definition, workflow build (n8n), data model, cross-check prompt design, and dashboard build.
 
