@@ -1,11 +1,11 @@
 ---
 title: "Case Study: Reference-Checking Automation"
-description: Designing and prototyping an automated reference-request workflow for a care-sector recruitment process — as-is process, workflow design, dashboard, and what a prototype can and can't show.
+description: Designing and prototyping an automated reference-request workflow for safeguarding-regulated recruitment — as-is process, workflow design, dashboard, and what a prototype can and can't show.
 ---
 
 # Case Study: Reference-Checking Automation
 
-**Context:** a UK domiciliary/residential care provider's recruitment process. Reference checks are a regulatory gate — a candidate can't be confirmed into a care role until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. Client identity, candidate names and referee organisations are fictional throughout; this is a prototype built to demonstrate the design, not a record of a live deployment.
+**Context:** recruitment for any role that carries a safeguarding requirement — care, education, healthcare, and similar regulated sectors all share the same shape of problem. Reference checks are a regulatory gate in these roles — a candidate can't be confirmed until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. The prototype here is built against a care-sector employer as one concrete example, but the business rules (chase cadence, escalation, concern detection) aren't care-specific — the same design applies to any safeguarding-regulated hiring process with a swap of the sector profile. Client identity, candidate names and referee organisations are fictional throughout; this is a prototype built to demonstrate the design, not a record of a live deployment.
 
 **My role:** Business Analyst — process mapping, business rule definition, workflow build (n8n), data model, cross-check prompt design, and dashboard build.
 
@@ -31,6 +31,53 @@ Reference requests were sent and chased by hand, with no shared view of where ea
 
 ![Reference-checking dashboard — decision-first view: what needs action now, status counts, and the candidate register. All names and data are fictional.](../assets/img/reference-checks-dashboard-overview.jpg)
 *Dashboard, top of page. All candidate and referee names are fictional.*
+
+## How It's Built
+
+Five n8n workflows cover the chain end to end — each one reads or writes the same two sheets (Reference Tracker, Event Log), so every row has a single source of truth regardless of which workflow last touched it.
+
+![Workflow 1 — application intake: reads a new application, builds the cross-check prompt, calls the Claude API, builds referee rows, writes to the Reference Tracker and Event Log, and routes to a recruiter alert if the cross-check flags something for review.](../assets/img/workflow-1-application-crosscheck.png)
+*Workflow 1 — intake and cross-check. The branch after "Needs recruiter review?" is what catches a date gap or employer mismatch before a request ever goes out.*
+
+![Workflow 2 — sends the reference request once a candidate is marked interview-passed, handles send failures and bounces, and closes rows that don't progress to interview.](../assets/img/workflow-2-send-on-interview-passed.png)
+*Workflow 2 — the request only fires on "interview passed", a rule-based gate, not an AI judgement call.*
+
+![Workflow 3 — captures an incoming reply, matches it to its Tracker row by reference ID (matched, duplicate, or unmatched), and routes concerning answers straight to a recruiter alert.](../assets/img/workflow-3-capture-reply.png)
+*Workflow 3 — "Any concern flagged?" is the gate that pulls a safeguarding answer or a low rating out of the routine pile.*
+
+![Workflow 4 — a daily scheduled run that classifies every open row by elapsed days and routes it to a follow-up, the day-14 flag, the day-42 escalation, or a resume path.](../assets/img/workflow-4-followup-flag-escalate.png)
+*Workflow 4 — this is the day-14/day-42 business rule as it actually runs: "Route by action" is a four-way split, not a single if/else.*
+
+![Workflow 5 — a daily summary email to the recruiter, built from the current state of the Reference Tracker.](../assets/img/workflow-5-daily-summary.png)
+*Workflow 5 — the one proactive push a recruiter gets, so the dashboard isn't the only place the status is visible.*
+
+## Traced: One Candidate End to End
+
+Rather than describe the loop, here's one fictional candidate — Jordan Blake — followed through every stage the system actually ran.
+
+![Application form — Jordan Blake's submission to the fictional "GC Limited" job posting, one of three pages capturing role details, employment history and referee contacts.](../assets/img/jordan-blake-app1-personal-redacted.png)
+*1. Candidate submits the application.*
+
+![Application needs review email — the cross-check flags four real inconsistencies: a non-independent character referee, all three referees sharing one email address, and two conflicting employment dates.](../assets/img/jordan-blake-application-review-redacted.png)
+*2. Workflow 1's cross-check catches it immediately — not a hypothetical: it's flagging three fabricated inconsistencies planted in this test application on purpose, alongside a shared-email pattern it found unprompted.*
+
+![Reference-request email for Jordan Blake, sent after the recruiter marked the candidate "Interview passed" — includes a direct link to the referee form with the reference ID pre-filled.](../assets/img/jordan-blake-request-email.png)
+*3. Workflow 2 sends the request only once "Interview passed" is set — a rule-based gate, not an AI judgement call.*
+
+![Employment Reference Request form — the reference ID field is pre-filled and locked, so a referee can't submit against the wrong candidate.](../assets/img/jordan-blake-referee-form-blank.png)
+*4. The referee's form, reached from the email link, with the reference ID already locked in.*
+
+![Reference Tracker — Jordan Blake's three referee rows, two marked "Received" and one still "Request sent".](../assets/img/jordan-blake-tracker1-redacted.png)
+*5. Two of three replies land in the Tracker; the third is left outstanding on purpose, to show the system not resolving everything at once.*
+
+![Reference Tracker, scrolled right — the cross-check's full list of flagged inconsistencies for this candidate's application, alongside each referee's reply status.](../assets/img/jordan-blake-tracker2-redacted.png)
+*The same row, scrolled right: the cross-check's original flags sit next to the reply data a recruiter actually needs to act on.*
+
+![Event Log — three "Reference request sent" entries for Jordan Blake's referees, each with its own timestamp.](../assets/img/jordan-blake-eventlog-redacted.png)
+*6. Every state change is logged — this is what lets a second person pick up the case without asking the first what happened.*
+
+![Daily summary email — 3 sent today, 2 received today, 0 need action, 33 total rows across the test sheet.](../assets/img/jordan-blake-daily-summary.png)
+*7. Workflow 5's daily summary, the same day — confirms the count against what's actually in the Tracker.*
 
 ## Result
 
