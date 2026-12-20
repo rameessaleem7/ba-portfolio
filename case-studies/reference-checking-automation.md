@@ -51,6 +51,34 @@ Five n8n workflows cover the chain end to end — each one reads or writes the s
 ![Workflow 5 — a daily summary email to the recruiter, built from the current state of the Reference Tracker.](../assets/img/workflow-5-daily-summary.png)
 *Workflow 5 — the one proactive push a recruiter gets, so the dashboard isn't the only place the status is visible.*
 
+## Traced: One Candidate End to End
+
+Rather than describe the loop, here's one fictional candidate — Jordan Blake — followed through every stage the system actually ran.
+
+![Application form — Jordan Blake's submission to the fictional "GC Limited" job posting, one of three pages capturing role details, employment history and referee contacts.](../assets/img/jordan-blake-app1-personal-redacted.png)
+*1. Candidate submits the application.*
+
+![Application needs review email — the cross-check flags four real inconsistencies: a non-independent character referee, all three referees sharing one email address, and two conflicting employment dates.](../assets/img/jordan-blake-application-review-redacted.png)
+*2. Workflow 1's cross-check catches it immediately — not a hypothetical: it's flagging three fabricated inconsistencies planted in this test application on purpose, alongside a shared-email pattern it found unprompted.*
+
+![Reference-request email for Jordan Blake, sent after the recruiter marked the candidate "Interview passed" — includes a direct link to the referee form with the reference ID pre-filled.](../assets/img/jordan-blake-request-email.png)
+*3. Workflow 2 sends the request only once "Interview passed" is set — a rule-based gate, not an AI judgement call.*
+
+![Employment Reference Request form — the reference ID field is pre-filled and locked, so a referee can't submit against the wrong candidate.](../assets/img/jordan-blake-referee-form-blank.png)
+*4. The referee's form, reached from the email link, with the reference ID already locked in.*
+
+![Reference Tracker — Jordan Blake's three referee rows, two marked "Received" and one still "Request sent".](../assets/img/jordan-blake-tracker1-redacted.png)
+*5. Two of three replies land in the Tracker; the third is left outstanding on purpose, to show the system not resolving everything at once.*
+
+![Reference Tracker, scrolled right — the cross-check's full list of flagged inconsistencies for this candidate's application, alongside each referee's reply status.](../assets/img/jordan-blake-tracker2-redacted.png)
+*The same row, scrolled right: the cross-check's original flags sit next to the reply data a recruiter actually needs to act on.*
+
+![Event Log — three "Reference request sent" entries for Jordan Blake's referees, each with its own timestamp.](../assets/img/jordan-blake-eventlog-redacted.png)
+*6. Every state change is logged — this is what lets a second person pick up the case without asking the first what happened.*
+
+![Daily summary email — 3 sent today, 2 received today, 0 need action, 33 total rows across the test sheet.](../assets/img/jordan-blake-daily-summary.png)
+*7. Workflow 5's daily summary, the same day — confirms the count against what's actually in the Tracker.*
+
 ## Result
 
 The prototype runs the full loop end to end on fictional test data: an application comes in, its referee details are cross-checked for inconsistencies before anything is sent, a request goes out, a scheduled chase fires if there's no reply, and a reply is captured and classified without anyone re-reading an inbox.
