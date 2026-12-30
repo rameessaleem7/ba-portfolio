@@ -89,6 +89,7 @@ img { max-width: 100%; height: auto; }
 }
 .pill:hover { background: #fff; color: #000; border-color: #fff; transform: translateY(-2px); }
 .pill--sm { padding: .65rem 1.2rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* liquid glass (copied from the reference's recipe) */
 .glass {
@@ -120,7 +121,7 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 1024px) {
   .hero { padding: 2.5rem 3.5rem 3.5rem; }
   .hero__head { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 2.5rem; margin-bottom: 2rem; }
-  .hero__head .pill { margin-top: .8rem; }
+  .hero__actions { margin-top: .8rem; flex-shrink: 0; }
 }
 
 /* ---------- bento ---------- */
@@ -238,7 +239,10 @@ img { max-width: 100%; height: auto; }
 
 .work { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; min-height: 18rem; padding: 1.75rem; text-decoration: none; }
 .work + .work { margin-top: 1.5rem; }
-.work__body { max-width: 40rem; }
+.work__body { max-width: 40rem; align-self: flex-start; }
+.work__shot { width: 38%; max-width: 30rem; margin: 0; align-self: flex-start; }
+.work__shot img { display: block; width: 100%; height: auto; background: #fff; border-radius: .75rem; }
+.work__shot figcaption { margin-top: .5rem; font-size: .75rem; color: var(--text-3); }
 .work h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: .8rem; }
 .work p { margin-bottom: 1.1rem; }
 .work strong { color: #fff; font-weight: 600; }
@@ -294,6 +298,8 @@ img { max-width: 100%; height: auto; }
   .card--tall { min-height: 28rem; }
   .marquees { margin-left: -1.35rem; margin-right: -1.35rem; }
   .work { flex-direction: column; align-items: flex-start; }
+  .work__shot { width: 100%; max-width: none; align-self: stretch; }
+  .reach__lines a, .footer__contact a, .muted-link { display: inline-block; padding: .7rem 0; }
 }
 
 /* ---------- reduced motion ---------- */

@@ -15,7 +15,6 @@ The three tiers below are kept deliberately separate: accurate scoping of one's 
 | Advanced Excel | Payroll reconciliation model — see [reconciliation](../case-studies/rota-payroll-reconciliation.html) |
 | Power Query | Data transformation layer behind the reconciliation and dashboard builds |
 | Requirements elicitation & process mapping | As-is / to-be mapping and stakeholder sign-off — see [process map](../assets/diagrams/rota-payroll-process-map.svg) |
-| Workflow automation (n8n) & business rules design | Reference-checking automation prototype — see [case study](../case-studies/reference-checking-automation.html) |
 
 ## Working knowledge — used in role, not certified
 
@@ -29,6 +28,7 @@ The three tiers below are kept deliberately separate: accurate scoping of one's 
 
 | Skill / Credential | Status |
 | --- | --- |
+| Workflow automation (n8n) & business rules design | Prototype built on fictional data, not yet used in production — see [case study](../case-studies/reference-checking-automation.html) |
 | Microsoft Copilot in Power BI and Power Platform | In use for drafting and exploration; outputs verified against source before release |
 
 <sub>Last updated: {{ page.last_updated }}</sub>

@@ -30,7 +30,7 @@ scale, and scope are given in full, and they are what the work is evidenced by.
     across the rostering and HR systems, built the Power BI reporting suite on visit-level data, and
     restructured six-monthly commissioner reporting. Requirements elicited from directors, the
     registered manager, coordinators and payroll; sign-off secured from prototypes ahead of phased
-    rollout. See the <a href="{{ '/case-studies/' | relative_url }}">case studies</a>.</p>
+    rollout. See the <a href="{{ '/#work' | relative_url }}">case studies</a>.</p>
   </li>
   <li>
     <span class="timeline__role">Business Support Analyst</span>

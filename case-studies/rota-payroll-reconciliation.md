@@ -5,7 +5,7 @@ description: Reconciling rostering data against payroll at a CQC-regulated domic
 
 # Case Study: Rota / Payroll Reconciliation
 
-**Context:** a CQC-regulated UK domiciliary/residential care provider — approximately 250 staff and 300 clients. Client identity and system vendors are withheld; the analytical work is described in full. All data in this case study is synthetic — figures are generated to match the shape of a production delivery, not its actual records.
+**Context:** a CQC-regulated UK domiciliary/residential care provider — approximately 250 staff and 300 clients. Client identity and system vendors are withheld; the analytical work is described in full. All data in this case study is synthetic — figures are generated to match the shape of a production delivery, not its actual records. In the live delivery, monthly payroll hour discrepancies fell from about 14% to under 5%.
 
 **My role:** Business Analyst — elicitation, as-is mapping, metric definition, reconciliation logic, dashboard build, and measurement.
 

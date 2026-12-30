@@ -20,7 +20,8 @@
   var here = location.pathname.replace(/index\.html$/, '');
   document.querySelectorAll('.site-nav a').forEach(function (a) {
     var u = new URL(a.href, location.href);
-    if (!u.hash && u.pathname.replace(/index\.html$/, '') === here) a.classList.add('is-active');
+    var work = u.hash === '#work' && here.indexOf('/case-studies/') > -1;
+    if (work || (!u.hash && u.pathname.replace(/index\.html$/, '') === here)) a.classList.add('is-active');
   });
 
   /* scroll progress bar */

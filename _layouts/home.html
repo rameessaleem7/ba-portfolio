@@ -2,7 +2,9 @@
 layout: default
 ---
 {% assign tools_a = "Power BI|Advanced Excel|Power Query|Power Automate|SQL|Microsoft 365" | split: "|" %}
-{% assign tools_b = "Process Mapping|Elicitation|Metric Definitions|Copilot|Stakeholder Mgmt|Documentation" | split: "|" %}
+{% assign abbr_a = "BI|XL|PQ|PA|SQL|365" | split: "|" %}
+{% assign abbr_b = "PM|EL|MD|SM|DOC" | split: "|" %}
+{% assign tools_b = "Process Mapping|Elicitation|Metric Definitions|Stakeholder Mgmt|Documentation" | split: "|" %}
 
 <main>
 <section class="hero" id="top">
@@ -11,7 +13,10 @@ layout: default
       <h1 class="hero__title"><span class="w">Hi,</span> <span class="w">I'm</span> <span class="w">Ramees!</span></h1>
       <p class="hero__lede reveal">A Business Analyst working across operations, data, and Power Platform delivery in UK regulated services &mdash; turning complex requirements into things that get built and used.</p>
     </div>
-    <a class="pill reveal" href="mailto:rameessaleem7@gmail.com">Let's Talk Today</a>
+    <div class="hero__actions reveal">
+      <a class="pill" href="mailto:rameessaleem7@gmail.com">Let's Talk Today</a>
+      <a class="pill" href="{{ '/assets/cv/ramees-saleem-cv.pdf' | relative_url }}">Download CV</a>
+    </div>
   </header>
 
   <div class="bento">
@@ -38,9 +43,9 @@ layout: default
       <div class="aurora aurora--b" aria-hidden="true"></div>
       <div class="card__stack">
         <p class="stat">
-          <span class="count" data-from="16.7" data-to="3.2" data-dec="1">3.2</span>&ndash;<span class="count" data-from="16.7" data-to="3.6" data-dec="1">3.6</span>%
+          &lt;<span class="count" data-from="14" data-to="5" data-dec="0">5</span>%
         </p>
-        <p class="card__small">Carers with a corrected pay line, down from 13.1&ndash;16.7% before go-live. Stable across three pay cycles. Published case-study figures are synthetic.</p>
+        <p class="card__small">Monthly payroll hour discrepancies, down from about 14% in the live delivery. The published case study rebuilds the work on synthetic data.</p>
         <a class="muted-link" href="{{ '/case-studies/rota-payroll-reconciliation.html' | relative_url }}">Read the case study &rarr;</a>
       </div>
     </article>
@@ -55,12 +60,12 @@ layout: default
       <div class="marquees" aria-label="Tools and methods">
         <div class="marquee marquee--left">
           <div class="marquee__track">
-            {% for pass in (1..2) %}{% for t in tools_a %}<span class="glass tile" {% if pass == 2 %}aria-hidden="true"{% endif %}><b>{{ t | slice: 0, 2 }}</b><em>{{ t }}</em></span>{% endfor %}{% endfor %}
+            {% for pass in (1..2) %}{% for t in tools_a %}<span class="glass tile" {% if pass == 2 %}aria-hidden="true"{% endif %}><b>{{ abbr_a[forloop.index0] }}</b><em>{{ t }}</em></span>{% endfor %}{% endfor %}
           </div>
         </div>
         <div class="marquee marquee--right">
           <div class="marquee__track">
-            {% for pass in (1..2) %}{% for t in tools_b %}<span class="glass tile" {% if pass == 2 %}aria-hidden="true"{% endif %}><b>{{ t | slice: 0, 2 }}</b><em>{{ t }}</em></span>{% endfor %}{% endfor %}
+            {% for pass in (1..2) %}{% for t in tools_b %}<span class="glass tile" {% if pass == 2 %}aria-hidden="true"{% endif %}><b>{{ abbr_b[forloop.index0] }}</b><em>{{ t }}</em></span>{% endfor %}{% endfor %}
           </div>
         </div>
       </div>
@@ -89,9 +94,13 @@ layout: default
     <p class="eyebrow reveal">Selected Work</p>
     <a class="work card card--photo reveal" href="{{ '/case-studies/rota-payroll-reconciliation.html' | relative_url }}">
       <div class="aurora aurora--b" aria-hidden="true"></div>
+      <figure class="work__shot">
+        <img src="{{ '/assets/img/dashboard-trend-chart.png' | relative_url }}" alt="Chart: share of carers with a corrected pay line, before and after go-live" width="1000" height="664" loading="lazy">
+        <figcaption>Synthetic rebuild: share of carers with a corrected pay line, by pay cycle</figcaption>
+      </figure>
       <div class="work__body">
         <h2>Rota / payroll reconciliation and Power BI reporting suite</h2>
-        <p>A CQC-regulated UK domiciliary care provider (~250 staff, 300 clients). Carers with a corrected pay line fell from <strong>13.1&ndash;16.7%</strong> before go-live to <strong>3.2&ndash;3.6%</strong> after, stable across three post cycles. Figures in the published case study are synthetic, generated to match the shape of the production delivery.</p>
+        <p>A CQC-regulated UK domiciliary care provider (~250 staff, 300 clients). In the live delivery, monthly payroll hour discrepancies fell from <strong>about 14%</strong> to <strong>under 5%</strong>. The published case study rebuilds the work on synthetic data.</p>
         <ul class="chips"><li>Power BI</li><li>Power Query</li><li>Advanced Excel</li><li>Process mapping</li></ul>
       </div>
       <span class="arrow glass" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
