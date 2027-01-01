@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference-checking automation | Ramees Saleem</title>
+<meta name="description" content="Designing and prototyping an automated reference-request workflow for safeguarding-regulated recruitment.">
+<link rel="canonical" href="https://rameessaleem7.github.io/ba-portfolio/case-references.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reference-checking automation | Ramees Saleem">
+<meta property="og:description" content="Designing and prototyping an automated reference-request workflow for safeguarding-regulated recruitment.">
+<meta property="og:url" content="https://rameessaleem7.github.io/ba-portfolio/case-references.html">
+<meta property="og:image" content="https://rameessaleem7.github.io/ba-portfolio/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14181b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314181b'/%3E%3Cpath d='M11 24V8h6a5 5 0 0 1 0 10h-6m6 0 5 6' fill='none' stroke='%233f9fd0' stroke-width='3.500'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3.5 6l8.500 7L20.500 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol></svg>
+<main>
+<section class="panel lead" aria-labelledby="t">
+  <header class="bar">
+    <nav aria-label="Main"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#resume">Resume</a><a href="index.html#portfolio" aria-current="true">Portfolio</a></nav>
+    <a class="contact" href="mailto:rameessaleem7@gmail.com"><svg><use href="#i-mail"/></svg><span>rameessaleem7@gmail.com</span></a>
+  </header>
+  <div class="lead-text"><h1 id="t">Reference-checking automation</h1><p>A prototype n8n workflow that cross-checks referee details, sends and chases requests, and puts concerns in front of a recruiter. Built on fictional data, not a measured production result.</p><p class="tags">n8n, Claude API, process mapping, business rules, dashboard build</p></div>
+  <img class="cover" src="img/work-references.webp" alt="Reference checks dashboard showing two references that need a decision" width="914" height="590" fetchpriority="high">
+</section>
+<article class="panel sheet" id="content">
+<section class="part"><h2>Context</h2><div class="body">
+<p>Recruitment for any role that carries a safeguarding requirement — care, education, healthcare, and similar regulated sectors all share the same shape of problem. Reference checks are a regulatory gate in these roles — a candidate can't be confirmed until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. The prototype here is built against a care-sector employer as one concrete example, but the business rules (chase cadence, escalation, concern detection) aren't care-specific — the same design applies to any safeguarding-regulated hiring process with a swap of the sector profile. Client identity, candidate names and referee organisations are fictional throughout; this is a prototype built to demonstrate the design, not a record of a live deployment.</p>
+<p><strong>My role:</strong> Business Analyst — process mapping, business rule definition, workflow build (n8n), data model, cross-check prompt design, and dashboard build.</p>
+</div></section>
+<section class="part"><h2>Problem</h2><div class="body">
+<p>Reference requests were sent and chased by hand, with no shared view of where each candidate stood:</p>
+<ol>
+<li><strong>No consistent chase cadence.</strong> Follow-ups happened when someone remembered, not on a schedule — so some referees went five weeks without a nudge while others got chased twice in a week.</li>
+<li><strong>No escalation point.</strong> A reference that had gone quiet for a month looked the same in the inbox as one sent yesterday — nothing flagged it to a recruiter until a candidate's start date was already at risk.</li>
+<li><strong>Inconsistent referee details went unchecked.</strong> The application form captures employment history and referee contacts in structured fields, but nothing checked them against each other before a request went out — a date gap between two roles, an employer mismatch, or a referee's email that was clearly a generic HR inbox rather than the named manager could all slip through unnoticed.</li>
+<li><strong>Concerning references weren't separated from routine ones.</strong> A safeguarding flag or a "would not re-employ" answer sat in the same pile as a clean reference, with no signal pulling it to the top.</li>
+</ol>
+</div></section>
+<section class="part"><h2>What I Did</h2><div class="body">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elicitation</td>
+<td>Mapped the as-is process end to end: application → cross-check → request → chase → capture → decision</td>
+</tr>
+<tr>
+<td>Business rules</td>
+<td>Defined the chase cadence and escalation points: weekly follow-ups from day 7, a recruiter flag and automatic pause at day 14 if there's still no reply, and escalation to a recorded risk assessment at day 42 if the row hasn't been resumed</td>
+</tr>
+<tr>
+<td>Data model</td>
+<td>A Reference Tracker (one row per referee) and an Event Log, with a fixed set of statuses so every request can only be in one state at a time</td>
+</tr>
+<tr>
+<td>Extraction</td>
+<td>An LLM cross-check (temperature 0) that reads a candidate's employment and referee details and flags inconsistencies — date gaps or overlaps, employer mismatches, generic referee emails — before a request goes out</td>
+</tr>
+<tr>
+<td>Workflow build</td>
+<td>A set of n8n workflows covering the full chain: cross-check referee details → send the request once a candidate reaches interview-passed → capture and classify the reply → chase on schedule, flag at day 14, escalate at day 42 → alert on error</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A decision-first dashboard surfacing what needs action now, ageing by day-band, and weekly request/reply volume</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="img/case/reference-checks-dashboard-overview.webp" aria-label="Open full size: Reference-checking dashboard"><img src="img/case/reference-checks-dashboard-overview.webp" alt="Reference-checking dashboard — decision-first view: what needs action now, status counts, and the candidate register. All names and data are fictional." width="914" height="590" loading="lazy" decoding="async"></a><figcaption>Dashboard, top of page. All candidate and referee names are fictional.</figcaption></figure>
+</div></section>
+<section class="part"><h2>How It's Built</h2><div class="body">
+<p>Five n8n workflows cover the chain end to end — each one reads or writes the same two sheets (Reference Tracker, Event Log), so every row has a single source of truth regardless of which workflow last touched it.</p>
+<figure><a href="img/case/workflow-1-application-crosscheck.webp" aria-label="Open full size: Workflow 1"><img src="img/case/workflow-1-application-crosscheck.webp" alt="Workflow 1 — application intake: reads a new application, builds the cross-check prompt, calls the Claude API, builds referee rows, writes to the Reference Tracker and Event Log, and routes to a recruiter alert if the cross-check flags something for review." width="1706" height="746" loading="lazy" decoding="async"></a><figcaption>Workflow 1 — intake and cross-check. The branch after "Needs recruiter review?" is what catches a date gap or employer mismatch before a request ever goes out.</figcaption></figure>
+<figure><a href="img/case/workflow-2-send-on-interview-passed.webp" aria-label="Open full size: Workflow 2"><img src="img/case/workflow-2-send-on-interview-passed.webp" alt="Workflow 2 — sends the reference request once a candidate is marked interview-passed, handles send failures and bounces, and closes rows that don't progress to interview." width="1324" height="743" loading="lazy" decoding="async"></a><figcaption>Workflow 2 — the request only fires on "interview passed", a rule-based gate, not an AI judgement call.</figcaption></figure>
+<figure><a href="img/case/workflow-3-capture-reply.webp" aria-label="Open full size: Workflow 3"><img src="img/case/workflow-3-capture-reply.webp" alt="Workflow 3 — captures an incoming reply, matches it to its Tracker row by reference ID (matched, duplicate, or unmatched), and routes concerning answers straight to a recruiter alert." width="1692" height="736" loading="lazy" decoding="async"></a><figcaption>Workflow 3 — "Any concern flagged?" is the gate that pulls a safeguarding answer or a low rating out of the routine pile.</figcaption></figure>
+<figure><a href="img/case/workflow-4-followup-flag-escalate.webp" aria-label="Open full size: Workflow 4"><img src="img/case/workflow-4-followup-flag-escalate.webp" alt="Workflow 4 — a daily scheduled run that classifies every open row by elapsed days and routes it to a follow-up, the day-14 flag, the day-42 escalation, or a resume path." width="1316" height="745" loading="lazy" decoding="async"></a><figcaption>Workflow 4 — this is the day-14/day-42 business rule as it actually runs: "Route by action" is a four-way split, not a single if/else.</figcaption></figure>
+<figure><a href="img/case/workflow-5-daily-summary.webp" aria-label="Open full size: Workflow 5"><img src="img/case/workflow-5-daily-summary.webp" alt="Workflow 5 — a daily summary email to the recruiter, built from the current state of the Reference Tracker." width="1164" height="524" loading="lazy" decoding="async"></a><figcaption>Workflow 5 — the one proactive push a recruiter gets, so the dashboard isn't the only place the status is visible.</figcaption></figure>
+</div></section>
+<section class="part"><h2>Traced: One Candidate End to End</h2><div class="body">
+<p>Rather than describe the loop, here's one fictional candidate — Jordan Blake — followed through every stage the system actually ran.</p>
+<figure class="tall"><a href="img/case/jordan-blake-app1-personal-redacted.webp" aria-label="Open full size: Application form"><img src="img/case/jordan-blake-app1-personal-redacted.webp" alt="Application form — Jordan Blake's submission to the fictional &quot;GC Limited&quot; job posting, one of three pages capturing role details, employment history and referee contacts." width="522" height="859" loading="lazy" decoding="async"></a><figcaption>1. Candidate submits the application.</figcaption></figure>
+<figure class="tall"><a href="img/case/jordan-blake-application-review-redacted.webp" aria-label="Open full size: Application needs review email"><img src="img/case/jordan-blake-application-review-redacted.webp" alt="Application needs review email — the cross-check flags four real inconsistencies: a non-independent character referee, all three referees sharing one email address, and two conflicting employment dates." width="617" height="710" loading="lazy" decoding="async"></a><figcaption>2. Workflow 1's cross-check catches it immediately — not a hypothetical: it's flagging three fabricated inconsistencies planted in this test application on purpose, alongside a shared-email pattern it found unprompted.</figcaption></figure>
+<figure class="tall"><a href="img/case/jordan-blake-request-email.webp" aria-label="Open full size: Reference-request email for Jordan Blake, sent after the recruiter marked the candidate &amp;quot;Interview passed&amp;quot;"><img src="img/case/jordan-blake-request-email.webp" alt="Reference-request email for Jordan Blake, sent after the recruiter marked the candidate &quot;Interview passed&quot; — includes a direct link to the referee form with the reference ID pre-filled." width="593" height="672" loading="lazy" decoding="async"></a><figcaption>3. Workflow 2 sends the request only once "Interview passed" is set — a rule-based gate, not an AI judgement call.</figcaption></figure>
+<figure class="tall"><a href="img/case/jordan-blake-referee-form-blank.webp" aria-label="Open full size: Employment Reference Request form"><img src="img/case/jordan-blake-referee-form-blank.webp" alt="Employment Reference Request form — the reference ID field is pre-filled and locked, so a referee can't submit against the wrong candidate." width="527" height="804" loading="lazy" decoding="async"></a><figcaption>4. The referee's form, reached from the email link, with the reference ID already locked in.</figcaption></figure>
+<figure><a href="img/case/jordan-blake-tracker1-redacted.webp" aria-label="Open full size: Reference Tracker"><img src="img/case/jordan-blake-tracker1-redacted.webp" alt="Reference Tracker — Jordan Blake's three referee rows, two marked &quot;Received&quot; and one still &quot;Request sent&quot;." width="1907" height="262" loading="lazy" decoding="async"></a><figcaption>5. Two of three replies land in the Tracker; the third is left outstanding on purpose, to show the system not resolving everything at once.</figcaption></figure>
+<figure><a href="img/case/jordan-blake-tracker2-redacted.webp" aria-label="Open full size: Reference Tracker, scrolled right"><img src="img/case/jordan-blake-tracker2-redacted.webp" alt="Reference Tracker, scrolled right — the cross-check's full list of flagged inconsistencies for this candidate's application, alongside each referee's reply status." width="1914" height="264" loading="lazy" decoding="async"></a><figcaption>The same row, scrolled right: the cross-check's original flags sit next to the reply data a recruiter actually needs to act on.</figcaption></figure>
+<figure><a href="img/case/jordan-blake-eventlog-redacted.webp" aria-label="Open full size: Event Log"><img src="img/case/jordan-blake-eventlog-redacted.webp" alt="Event Log — three &quot;Reference request sent&quot; entries for Jordan Blake's referees, each with its own timestamp." width="1058" height="302" loading="lazy" decoding="async"></a><figcaption>6. Every state change is logged — this is what lets a second person pick up the case without asking the first what happened.</figcaption></figure>
+<figure class="tall"><a href="img/case/jordan-blake-daily-summary.webp" aria-label="Open full size: Daily summary email"><img src="img/case/jordan-blake-daily-summary.webp" alt="Daily summary email — 3 sent today, 2 received today, 0 need action, 33 total rows across the test sheet." width="528" height="632" loading="lazy" decoding="async"></a><figcaption>7. Workflow 5's daily summary, the same day — confirms the count against what's actually in the Tracker.</figcaption></figure>
+</div></section>
+<section class="part"><h2>Result</h2><div class="body">
+<p>The prototype runs the full loop end to end on fictional test data: an application comes in, its referee details are cross-checked for inconsistencies before anything is sent, a request goes out, a scheduled chase fires if there's no reply, and a reply is captured and classified without anyone re-reading an inbox.</p>
+<ul>
+<li><strong>One register, one state.</strong> Every referee sits in exactly one of: awaiting reply, needs action, concern, or clear — replacing a shared inbox with a tracker a recruiter can scan in seconds.</li>
+<li><strong>A fixed cadence instead of ad-hoc chasing.</strong> Weekly follow-ups fire from day 7; at day 14 with still no reply, the row is flagged to a recruiter and automated chasing pauses, instead of a recruiter discovering the silence only when a candidate's start date is already at risk.</li>
+<li><strong>Concerns surface automatically.</strong> A reply is treated as a concern if the referee reports a safeguarding issue, would not re-employ the candidate, or rates them 2/5 or lower — any of those routes the row to the top of "Do next" rather than waiting to be spotted.</li>
+</ul>
+<figure><a href="img/case/reference-checks-dashboard-trend-ageing.webp" aria-label="Open full size: Dashboard detail"><img src="img/case/reference-checks-dashboard-trend-ageing.webp" alt="Dashboard detail — weekly requests-vs-replies trend and an ageing breakdown by day-band, including the day-14 and 42+ escalation points." width="914" height="349" loading="lazy" decoding="async"></a><figcaption>The ageing view: the day-band breakdown is what drives the day-14 flag and the day-42 escalation.</figcaption></figure>
+</div></section>
+<section class="part"><h2>What It Doesn't Prove</h2><div class="body">
+<p>This is a working prototype on fictional data, not a measured production result — there's no before/after chase-time figure to report, because there's no "before" to compare against on real recruitment volume. The cross-check prompt was tested against sample applications designed to cover common inconsistency patterns (date gaps, employer mismatches, generic referee emails), not a representative sample of how real candidates' referee details actually vary; a live rollout would need a period of human-reviewed output before trusting its flags unattended. The concern rules (safeguarding keyword, re-employment answer, score threshold) are a first pass agreed with no live safeguarding lead sign-off — in a real deployment those thresholds are a decision for whoever owns safeguarding policy, not a default to inherit from a prototype.</p>
+</div></section>
+<section class="part"><h2>Two BA Decisions Worth the Space</h2><div class="body">
+<p><strong>The day-14 flag pauses the chase, but day 42 is never a quiet close.</strong> Once a recruiter is flagged, automated follow-ups stop by default — chasing a referee for another three weeks while a human hasn't even looked yet wastes goodwill the request will need later. But that pause has one job only, and it isn't to let the row drop: if day 42 arrives with no recruiter action recorded, the row doesn't sit there unresolved or silently expire — it escalates to a status that names the gap as a safe-recruitment risk requiring a documented decision, never a default outcome.</p>
+<p><strong>A cross-check, not an auto-trusted extraction.</strong> The AI step doesn't parse free text into referee records and send on trust — the form's structured fields already give deterministic referee data. What the AI step does is flag inconsistencies a human might miss across two employment references and a character reference: a date gap between roles, an employer name that doesn't match, a referee email that looks like a generic team inbox rather than the named manager. It surfaces questions for a recruiter to resolve; it never decides a reference is fine.</p>
+</div></section>
+<nav class="pager" aria-label="More pages"><a class="pill" href="case-payroll.html">Next case study</a><a class="pill" href="index.html#portfolio">Back to portfolio</a></nav>
+</article>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>

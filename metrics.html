@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric definitions | Ramees Saleem</title>
+<meta name="description" content="Every figure on the payroll reconciliation dashboard, defined.">
+<link rel="canonical" href="https://rameessaleem7.github.io/ba-portfolio/metrics.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metric definitions | Ramees Saleem">
+<meta property="og:description" content="Every figure on the payroll reconciliation dashboard, defined.">
+<meta property="og:url" content="https://rameessaleem7.github.io/ba-portfolio/metrics.html">
+<meta property="og:image" content="https://rameessaleem7.github.io/ba-portfolio/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14181b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314181b'/%3E%3Cpath d='M11 24V8h6a5 5 0 0 1 0 10h-6m6 0 5 6' fill='none' stroke='%233f9fd0' stroke-width='3.500'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3.5 6l8.500 7L20.500 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol></svg>
+<main>
+<section class="panel lead" aria-labelledby="t">
+  <header class="bar">
+    <nav aria-label="Main"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#resume">Resume</a><a href="index.html#portfolio" aria-current="true">Portfolio</a></nav>
+    <a class="contact" href="mailto:rameessaleem7@gmail.com"><svg><use href="#i-mail"/></svg><span>rameessaleem7@gmail.com</span></a>
+  </header>
+  <div class="lead-text"><h1 id="t">Metric definitions</h1><p>Every figure on the dashboard is defined here. If a number is on the dashboard and not in this file, treat it as a defect.</p>
+<p><strong>Status of the data:</strong> synthetic. Structure, grain and metric logic mirror a report delivered in production; the records do not.</p></div>
+  <img class="cover" src="img/work-reconciliation.webp" alt="Chart of carers with a corrected pay line, before and after go-live" width="960" height="637" fetchpriority="high">
+</section>
+<article class="panel sheet" id="content">
+<section class="part"><h2>1. Grain and sources</h2><div class="body">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finest grain</td>
+<td>One row per <strong>visit</strong>: client, carer, planned start/end, actual check-in/check-out, area</td>
+</tr>
+<tr>
+<td>Rota source</td>
+<td>Rostering system export, scheduled — not live</td>
+</tr>
+<tr>
+<td>Absence source</td>
+<td>HR system (absence and holiday only, including part-day absence)</td>
+</tr>
+<tr>
+<td>Correction source</td>
+<td>The payroll system's correction report — <strong>the same report for both periods</strong></td>
+</tr>
+<tr>
+<td>Pay basis</td>
+<td>Carers are paid on <strong>allocated package time</strong>, not elapsed time. A 30-minute call completed in 21 minutes is paid at 30 minutes. Variance is therefore measured against allocated time, never against actual duration.</td>
+</tr>
+</tbody>
+</table></div>
+</div></section>
+<section class="part"><h2>2. Period definitions</h2><div class="body">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pay cycle</td>
+<td>Four weeks</td>
+</tr>
+<tr>
+<td>Go-live</td>
+<td>15 December 2025</td>
+</tr>
+<tr>
+<td>Pre period</td>
+<td>Cycles 1–4 up to 14 Dec 2025 (4 cycle-periods)</td>
+</tr>
+<tr>
+<td>Post period</td>
+<td>15 Dec 2025 onward: remainder of cycle 4, cycle 5, cycle 6 (3 cycle-periods)</td>
+</tr>
+<tr>
+<td>Cycle 4</td>
+<td><strong>Split</strong> at the 15 December boundary and reported as two periods</td>
+</tr>
+<tr>
+<td>Cycle 6</td>
+<td>13 Jan – 9 Feb 2026 — the first post-go-live cycle clear of the Christmas rota</td>
+</tr>
+<tr>
+<td>Data as at</td>
+<td>16 Feb 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Seven reported periods, six calendar cycles. The split is why the counts say "C4 · pre" and "C4 · post".</p>
+</div></section>
+<section class="part"><h2>3. Metrics</h2><div class="body">
+<blockquote>
+<p><strong>Unit of count.</strong> Every count on this dashboard is <strong>one carer-cycle</strong> — one carer, in one cycle. Not correction rows. A carer with three corrected lines in a cycle counts once, everywhere — in the rate, in the volume figure, in the cause chart and in the direction split. Correction-row counts are not reported. This is stated once here and applies to every metric below.</p>
+</blockquote>
+<h3>3.1 Corrected-line rate (headline)</h3>
+<pre><code>rate = carers with &gt;= 1 corrected pay line in the period
+       -------------------------------------------------
+       252 (staff paid in that cycle)
+</code></pre>
+<ul>
+<li><strong>Numerator:</strong> distinct carers, not lines. A carer with three corrected lines counts once.</li>
+<li><strong>Denominator:</strong> <strong>252</strong>, fixed, for every period. This is the staff-paid count in the synthetic dataset. It is <em>not</em> headcount, not FTE, and not staff on the rota. The real organisation is described as ~250 staff because headcount moves continuously; 252 is the demo's fixed figure and is used everywhere so periods are comparable.</li>
+<li><strong>No threshold applies to this metric.</strong> A 5% ceiling was agreed with the registered manager before go-live, but it governs <strong>unclassified variance</strong> (§4) — a different measure with a different denominator. It is not a control limit on the corrected-line rate and is not used as one anywhere in this repository.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Carers with a corrected line</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 · pre</td>
+<td>33</td>
+<td>13.1%</td>
+</tr>
+<tr>
+<td>C2 · pre</td>
+<td>34</td>
+<td>13.5%</td>
+</tr>
+<tr>
+<td>C3 · pre</td>
+<td>42</td>
+<td>16.7%</td>
+</tr>
+<tr>
+<td>C4 · pre</td>
+<td>34</td>
+<td>13.5%</td>
+</tr>
+<tr>
+<td>C4 · post</td>
+<td>8</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>C5 · post</td>
+<td>8</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>C6 · post</td>
+<td>9</td>
+<td>3.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pre mean 14.2%, pre range 13.1–16.7%. Post mean 3.3%, post range 3.2–3.6%.</p>
+<p>The claim this table supports is a <strong>range comparison</strong>, not a control claim. Three post-go-live cycles is too few to demonstrate statistical control, and no control limits were ever set on this metric.</p>
+<p><strong>Quote the series, not the two means.</strong> The means are a summary of seven points, four of them pre-go-live; the range is what shows the post period is stable rather than lucky.</p>
+<h3>3.2 Carers affected per cycle</h3>
+<p>The numerator of §3.1 shown as a count rather than a rate. Pre mean 35.8 (33/34/42/34); post mean 8.3 (8/8/9). Same unit, same figures — this box exists because a count of people is easier to act on than a percentage.</p>
+<h3>3.3 Net pay variance</h3>
+<pre><code>net variance (hrs) = sum of signed hour adjustments across all corrected lines
+</code></pre>
+<ul>
+<li>Negative = hours understated, i.e. <strong>owed to the carer</strong>.</li>
+<li>Across all seven periods: 168 affected carer-cycles, 221.5 hours absolute, <strong>−126.5 hours net</strong>. Hours are summed across <strong>all</strong> adjustments for that carer, not just the largest — only the row count changes under the carer unit, never the hours.</li>
+<li>Cash: <code>126.5 x £26.20 = £3,314</code>. £26.20 is a single blended hourly rate. There are no package-level rates in the model, so <strong>no figure here reconciles to the ledger</strong>. Hours are the real unit; cash is an illustration.</li>
+</ul>
+<h3>3.4 Direction of error</h3>
+<p>Count of <strong>carer-cycles</strong> by the sign of the carer’s <strong>net</strong> adjustment in that cycle, not by value. 126 underpaid / 42 overpaid (75% / 25%).</p>
+<p><strong>These are not 126 distinct people.</strong> A carer affected in three cycles counts three times, and the same person can appear in the underpaid bar in one cycle and the overpaid bar in another. Distinct carers across the whole period is a different figure and is not available here. No carer's net adjustment exceeded 2.0 hours in a cycle.</p>
+<p><strong>Rule for mixed cases.</strong> A carer with both an underpayment and an overpayment in the same cycle is placed on the side of their net. A net of exactly zero is excluded from both bars and from the 168 — the carer was corrected, but ended the cycle whole.</p>
+<p>Reported separately by design: underpayment is an employment-risk issue with a statutory deadline attached (see §6); overpayment is a recovery conversation requiring the employee's agreement or an express contractual right. A single net figure would hide who is affected.</p>
+<h3>3.5 Corrected lines by reason</h3>
+<p>Reason is set by the payroll/coordinator pair at exception review, from a fixed list.</p>
+<p><strong>Primary-reason rule.</strong> Each affected carer is counted <strong>once</strong>, under the reason behind their <strong>largest single adjustment</strong> in that cycle. Ties break to the earliest visit date. This is why the table sums to 143 / 25 — the same figures as §3.1 and §3.2, not a separate series.</p>
+<p>"Unclassified" is a real option, not a null. It is subject to the 5% ceiling in §4 — measured as unclassified hours ÷ total variance hours in the period, not as a share of staff paid.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Primary reason</th>
+<th>Pre (carers)</th>
+<th>Post (carers)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ad-hoc hours not authorised in time</td>
+<td>60</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Late rota change not fed back</td>
+<td>31</td>
+<td>6</td>
+</tr>
+<tr>
+<td>New client visits missing from export</td>
+<td>27</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Unclassified</td>
+<td>13</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Absence overlap not netted off</td>
+<td>12</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>143</strong></td>
+<td><strong>25</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The check was built to catch late-authorised ad-hoc hours. That cause fell furthest, which is the evidence that the fall is a process change rather than a counting change. Absence overlap fell least and is now the largest open category.</p>
+<h3>3.6 Open corrections before payroll close</h3>
+<p>Corrected lines raised but not yet closed at the reporting date. 4 lines, net −4.5 hours, four areas, oldest raised 9 Jan 2026 (cycle 5). Ownership sits with the area coordinator. The review outcome is recorded when the line closes; the <em>reasoning</em> is not captured as data — a known gap.</p>
+</div></section>
+<section class="part"><h2>4. Thresholds and rules</h2><div class="body">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unclassified-variance ceiling</td>
+<td>5% of total variance hours in the period</td>
+<td>Agreed with registered manager pre-go-live. Applies to unclassified hours only — <strong>not</strong> to the corrected-line rate in §3.1</td>
+</tr>
+<tr>
+<td>Break threshold</td>
+<td>60 minutes</td>
+<td>Gaps beyond this are breaks, not travel</td>
+</tr>
+<tr>
+<td>Ad-hoc hours</td>
+<td>Paid where operations authorised with the required documents</td>
+<td>Council sanction lags; the internal authorisation check exists so the lag does not delay pay</td>
+</tr>
+<tr>
+<td>Correction rounding</td>
+<td>Nearest 0.5 hour</td>
+<td>Matches the payroll correction report</td>
+</tr>
+<tr>
+<td>Primary reason</td>
+<td>Largest single adjustment in the cycle; ties to earliest visit date</td>
+<td>§3.5</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Net of the carer's adjustments in the cycle; zero net excluded</td>
+<td>§3.4</td>
+</tr>
+</tbody>
+</table></div>
+</div></section>
+<section class="part"><h2>5. What this dashboard cannot tell you</h2><div class="body">
+<p>Stated on the dashboard itself, repeated here so it survives a screenshot.</p>
+<ol>
+<li><strong>Directional, not proven.</strong> Three post cycles; two fell across Christmas, an atypical rota period. No seasonal control, no data after February.</li>
+<li><strong>A package, not one lever.</strong> The check went live alongside coordinator training and a process change. The result belongs to all three.</li>
+<li><strong>Prevention or detection.</strong> Fewer affected carers may mean fewer errors, or the same errors caught upstream. Both are wanted; this build cannot separate them.</li>
+<li><strong>Hours, not ledger cash.</strong> See §3.3.</li>
+<li><strong>No resolution data.</strong> Exception review outcomes are not captured, so nothing here measures how long a correction takes to close or who resolves it.</li>
+<li><strong>Totals are carer-cycles, not people.</strong> 168, 126 and 42 count carer-cycles. The number of distinct individuals affected across the six cycles is smaller and is not reported.</li>
+<li><strong>No correction-row counts.</strong> Because the unit is the carer, this dashboard cannot say how many separate corrections were raised, or whether the same carer was corrected repeatedly within a cycle. Repeat corrections on the same people would be a useful signal; it is not available here.</li>
+<li><strong>Secondary reasons are lost.</strong> Under the primary-reason rule, a carer affected by two causes is attributed only to the larger. The cause chart therefore understates the reach of smaller causes.</li>
+</ol>
+</div></section>
+<section class="part"><h2>6. Why underpayment is reported separately (UK)</h2><div class="body">
+<p>Not a compliance claim about any real employer — the reason the metric is split.</p>
+<ul>
+<li>Hours worked but unpaid can take pay below the National Minimum / National Living Wage for the reference period. NMW liability is assessed per pay reference period, so a later correction does not undo an underpayment in the period it occurred.</li>
+<li>Deductions to recover an overpayment are permitted under s.14 Employment Rights Act 1996, but recovery is still a conversation with the employee and carries practical limits.</li>
+<li>The asymmetry is the point: an underpaid hour is a liability the moment it happens; an overpaid hour is a receivable. Netting them hides the liability.</li>
+</ul>
+</div></section>
+<nav class="pager" aria-label="More pages"><a class="pill" href="case-payroll.html">Back to the case study</a><a class="pill" href="index.html#portfolio">Back to portfolio</a></nav>
+</article>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
