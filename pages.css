@@ -71,6 +71,13 @@ dt { font-weight: 600; } dd { margin: 0; color: var(--soft); }
 .three { display: grid; }
 .three h3 { font-size: 1.1rem; margin-bottom: .7rem; }
 .three p + p { margin-top: .9rem; }
+.steps { counter-reset: step; }
+.steps h3::before {
+  counter-increment: step; content: counter(step); display: grid; place-content: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #24789f, #14587f 70%); box-shadow: 0 6px 14px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.steps p { color: var(--soft); }
+.open + .meta { margin-top: .5rem; }
 .open { font-size: 1.15rem; font-weight: 500; }
 .pager { display: flex; flex-wrap: wrap; gap: .9rem; }
 
@@ -98,7 +105,9 @@ dt { font-weight: 600; } dd { margin: 0; color: var(--soft); }
   .when { font-size: .9rem; }
   .figs { gap: 1rem; }
   .three { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 2.25rem; }
   .open { margin-top: 4.5rem; }
+  .steps + .open { margin-block: 3rem; }
   .pager { margin-top: 2rem; }
   article .pager { margin: 4.5rem 0 0 18rem; }
 }
@@ -120,6 +129,7 @@ dt { font-weight: 600; } dd { margin: 0; color: var(--soft); }
   .figs { grid-column: 2; gap: .8rem; }
   .three { gap: 2rem; }
   .open { margin-top: 3rem; }
+  .steps + .open { margin-block: 2.25rem; }
   .pager { margin-top: 1.5rem; }
   article .pager { margin-top: 3rem; }
 }

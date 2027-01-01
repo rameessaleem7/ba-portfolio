@@ -129,6 +129,7 @@ h2:not(.vh), h3 { font-weight: 700; text-transform: uppercase; }
   .home h1 span { font-size: calc(68 * var(--u)); }
   .home h1 strong { font-size: calc(100 * var(--u)); letter-spacing: -.01em; margin: calc(-4 * var(--u)) 0 0 calc(-5 * var(--u)); }
   .role { font-size: calc(27 * var(--u)); letter-spacing: .455em; margin-top: calc(6 * var(--u)); white-space: nowrap; }
+  .promise { max-width: calc(430 * var(--u)); margin-top: calc(24 * var(--u)); font-size: max(14px, calc(23 * var(--u))); line-height: 1.4; }
   .pills { display: flex; gap: calc(30 * var(--u)); margin: calc(44 * var(--u)) 0 0 calc(10 * var(--u)); }
   .pill { min-width: calc(184 * var(--u)); height: max(34px, calc(50 * var(--u))); padding: 0 1.4em; border-radius: calc(17 * var(--u)); font-size: max(13px, calc(22 * var(--u))); }
   .social { position: absolute; left: calc(130 * var(--u)); bottom: calc(30 * var(--u)); gap: calc(6 * var(--u)); margin-left: -8px; }
@@ -190,13 +191,14 @@ h2:not(.vh), h3 { font-weight: 700; text-transform: uppercase; }
   .bar nav { display: flex; justify-content: space-between; max-width: 32rem; margin: auto; padding: 0 clamp(.75rem, 5vw, 2rem); font-weight: 500; font-size: clamp(.8rem, 3.800vw, 1rem); }
   .bar nav a { padding: .95rem .35rem; }
   .desk img { object-position: 72% 50%; }
-  .desk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(14 17 20 / .9) 12%, rgb(14 17 20 / .5) 42%, transparent 62%, rgb(14 17 20 / .7) 96%); }
+  .desk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(14 17 20 / .92) 14%, rgb(14 17 20 / .74) 38%, transparent 62%, rgb(14 17 20 / .7) 96%); }
   .palm { width: 78%; max-width: 26rem; left: -22%; }
   .intro { position: relative; z-index: 4; padding-top: 6rem; }
   .home h1 { font-size: clamp(2.9rem, 15vw, 6rem); }
   .home h1 span { font-size: .72em; }
   .home h1 strong { margin-left: -.05em; }
   .role { font-size: clamp(1rem, 4.700vw, 1.700rem); letter-spacing: .24em; margin-top: .5rem; }
+  .promise { max-width: 19rem; margin-top: 1rem; line-height: 1.45; }
   .pills { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.75rem; }
   .pill { background: rgb(10 14 17 / .72); min-width: 7.5rem; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 1rem; }
   .social { position: absolute; z-index: 4; left: calc(clamp(1.25rem, 7vw, 4rem) - .65rem); bottom: 1rem; }
@@ -263,8 +265,8 @@ h2:not(.vh), h3 { font-weight: 700; text-transform: uppercase; }
   .js .jobs time { scale: .4; opacity: 0; transition: scale .7s var(--ease), opacity .5s; transition-delay: calc(.15s + var(--i, 0) * .1s); }
   .js .in .jobs time { scale: 1; opacity: 1; }
   .jobs li:nth-child(2) { --i: 1; } .jobs li:nth-child(3) { --i: 2; } .jobs li:nth-child(4) { --i: 3; }
-  .home h1 span, .home h1 strong, .role, .pills { animation: arrive 1s var(--ease) both; }
-  .home h1 strong { animation-delay: .1s; } .role { animation-delay: .22s; } .pills { animation-delay: .34s; }
+  .home h1 span, .home h1 strong, .role, .promise, .pills { animation: arrive 1s var(--ease) both; }
+  .home h1 strong { animation-delay: .1s; } .role { animation-delay: .22s; } .promise { animation-delay: .28s; } .pills { animation-delay: .34s; }
   @keyframes arrive { from { opacity: 0; translate: 0 26px; } }
 }
 @media (prefers-reduced-motion: reduce) {

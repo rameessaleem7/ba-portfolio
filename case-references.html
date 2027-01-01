@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference-checking automation | Ramees Saleem</title>
-<meta name="description" content="Designing and prototyping an automated reference-request workflow for safeguarding-regulated recruitment.">
+<meta name="description" content="Designing and building an automated reference-request workflow for safeguarding-regulated recruitment.">
 <link rel="canonical" href="https://rameessaleem7.github.io/ba-portfolio/case-references.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Reference-checking automation | Ramees Saleem">
-<meta property="og:description" content="Designing and prototyping an automated reference-request workflow for safeguarding-regulated recruitment.">
+<meta property="og:description" content="Designing and building an automated reference-request workflow for safeguarding-regulated recruitment.">
 <meta property="og:url" content="https://rameessaleem7.github.io/ba-portfolio/case-references.html">
 <meta property="og:image" content="https://rameessaleem7.github.io/ba-portfolio/img/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,12 +28,12 @@
     <nav aria-label="Main"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#resume">Resume</a><a href="index.html#portfolio" aria-current="true">Portfolio</a></nav>
     <a class="contact" href="mailto:rameessaleem7@gmail.com"><svg><use href="#i-mail"/></svg><span>rameessaleem7@gmail.com</span></a>
   </header>
-  <div class="lead-text"><h1 id="t">Reference-checking automation</h1><p>A prototype n8n workflow that cross-checks referee details, sends and chases requests, and puts concerns in front of a recruiter. Built on fictional data, not a measured production result.</p><p class="tags">n8n, Claude API, process mapping, business rules, dashboard build</p></div>
+  <div class="lead-text"><h1 id="t">Reference-checking automation</h1><p>An n8n workflow in live use. AI flags inconsistencies, the workflow sends and chases requests, and every concern goes to a recruiter. The screenshots show fictional data.</p><p class="tags">n8n, Claude API, process mapping, business rules, dashboard build</p></div>
   <img class="cover" src="img/work-references.webp" alt="Reference checks dashboard showing two references that need a decision" width="914" height="590" fetchpriority="high">
 </section>
 <article class="panel sheet" id="content">
 <section class="part"><h2>Context</h2><div class="body">
-<p>Recruitment for any role that carries a safeguarding requirement — care, education, healthcare, and similar regulated sectors all share the same shape of problem. Reference checks are a regulatory gate in these roles — a candidate can't be confirmed until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. The prototype here is built against a care-sector employer as one concrete example, but the business rules (chase cadence, escalation, concern detection) aren't care-specific — the same design applies to any safeguarding-regulated hiring process with a swap of the sector profile. Client identity, candidate names and referee organisations are fictional throughout; this is a prototype built to demonstrate the design, not a record of a live deployment.</p>
+<p>Recruitment for any role that carries a safeguarding requirement — care, education, healthcare, and similar regulated sectors all share the same shape of problem. Reference checks are a regulatory gate in these roles — a candidate can't be confirmed until references are back — but requesting, chasing and triaging them was manual: one person emailing referees, re-checking inboxes, and guessing which requests had gone quiet. The workflow here is built against a care-sector employer as one concrete example, but the business rules (chase cadence, escalation, concern detection) aren't care-specific — the same design applies to any safeguarding-regulated hiring process with a swap of the sector profile. The workflow is in live use. Everything shown on this page is test data: candidate names and referee organisations are fictional, so no real person appears.</p>
 <p><strong>My role:</strong> Business Analyst — process mapping, business rule definition, workflow build (n8n), data model, cross-check prompt design, and dashboard build.</p>
 </div></section>
 <section class="part"><h2>Problem</h2><div class="body">
@@ -102,7 +102,7 @@
 <figure class="tall"><a href="img/case/jordan-blake-daily-summary.webp" aria-label="Open full size: Daily summary email"><img src="img/case/jordan-blake-daily-summary.webp" alt="Daily summary email — 3 sent today, 2 received today, 0 need action, 33 total rows across the test sheet." width="528" height="632" loading="lazy" decoding="async"></a><figcaption>7. Workflow 5's daily summary, the same day — confirms the count against what's actually in the Tracker.</figcaption></figure>
 </div></section>
 <section class="part"><h2>Result</h2><div class="body">
-<p>The prototype runs the full loop end to end on fictional test data: an application comes in, its referee details are cross-checked for inconsistencies before anything is sent, a request goes out, a scheduled chase fires if there's no reply, and a reply is captured and classified without anyone re-reading an inbox.</p>
+<p>The workflow is in live use and runs the full loop end to end: an application comes in, its referee details are cross-checked for inconsistencies before anything is sent, a request goes out, a scheduled chase fires if there's no reply, and a reply is captured and classified without anyone re-reading an inbox.</p>
 <ul>
 <li><strong>One register, one state.</strong> Every referee sits in exactly one of: awaiting reply, needs action, concern, or clear — replacing a shared inbox with a tracker a recruiter can scan in seconds.</li>
 <li><strong>A fixed cadence instead of ad-hoc chasing.</strong> Weekly follow-ups fire from day 7; at day 14 with still no reply, the row is flagged to a recruiter and automated chasing pauses, instead of a recruiter discovering the silence only when a candidate's start date is already at risk.</li>
@@ -111,7 +111,7 @@
 <figure><a href="img/case/reference-checks-dashboard-trend-ageing.webp" aria-label="Open full size: Dashboard detail"><img src="img/case/reference-checks-dashboard-trend-ageing.webp" alt="Dashboard detail — weekly requests-vs-replies trend and an ageing breakdown by day-band, including the day-14 and 42+ escalation points." width="914" height="349" loading="lazy" decoding="async"></a><figcaption>The ageing view: the day-band breakdown is what drives the day-14 flag and the day-42 escalation.</figcaption></figure>
 </div></section>
 <section class="part"><h2>What It Doesn't Prove</h2><div class="body">
-<p>This is a working prototype on fictional data, not a measured production result — there's no before/after chase-time figure to report, because there's no "before" to compare against on real recruitment volume. The cross-check prompt was tested against sample applications designed to cover common inconsistency patterns (date gaps, employer mismatches, generic referee emails), not a representative sample of how real candidates' referee details actually vary; a live rollout would need a period of human-reviewed output before trusting its flags unattended. The concern rules (safeguarding keyword, re-employment answer, score threshold) are a first pass agreed with no live safeguarding lead sign-off — in a real deployment those thresholds are a decision for whoever owns safeguarding policy, not a default to inherit from a prototype.</p>
+<p>The workflow is in live use, but this page doesn't report a before/after chase-time figure, and the screenshots show test data. The cross-check prompt was tested against sample applications designed to cover common inconsistency patterns (date gaps, employer mismatches, generic referee emails), not a representative sample of how real candidates' referee details actually vary. That is why its flags are never trusted unattended: every conflict, concern and silent referee goes to a recruiter. The concern rules (safeguarding keyword, re-employment answer, score threshold) are a decision for whoever owns safeguarding policy, not a default for another employer to inherit.</p>
 </div></section>
 <section class="part"><h2>Two BA Decisions Worth the Space</h2><div class="body">
 <p><strong>The day-14 flag pauses the chase, but day 42 is never a quiet close.</strong> Once a recruiter is flagged, automated follow-ups stop by default — chasing a referee for another three weeks while a human hasn't even looked yet wastes goodwill the request will need later. But that pause has one job only, and it isn't to let the row drop: if day 42 arrives with no recruiter action recorded, the row doesn't sit there unresolved or silently expire — it escalates to a status that names the gap as a safe-recruitment risk requiring a documented decision, never a default outcome.</p>
